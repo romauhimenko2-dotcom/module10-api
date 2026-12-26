@@ -1,0 +1,5 @@
+bin/
+obj/
+Uploads/
+.vs/
+.DS_Store

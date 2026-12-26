@@ -1,0 +1,31 @@
+@host = http://localhost:5000
+
+### База даних
+GET {{host}}/api/database
+
+### Створити товар (201; удруге 400: назва вже є)
+POST {{host}}/api/products
+Content-Type: application/json
+
+{ "name": "Laptop", "price": 1000, "costPrice": 700, "stock": 5 }
+
+### Ще один товар
+POST {{host}}/api/products
+Content-Type: application/json
+
+{ "name": "Mouse", "price": 20, "costPrice": 10, "stock": 50 }
+
+### Список
+GET {{host}}/api/products?page=1&pageSize=5&sortBy=price&sortDir=desc
+
+### Порожнє тіло (400)
+POST {{host}}/api/products
+Content-Type: application/json
+
+{}
+
+### Немає такого товару (404)
+GET {{host}}/api/products/999
+
+### Завдання 3: викличте двічі
+GET {{host}}/api/lifetimes
